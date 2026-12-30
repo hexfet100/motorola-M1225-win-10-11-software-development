@@ -1,6 +1,8 @@
 # Radius 1225 Bench Reader
 
-An independent Windows beta for reading Motorola Radius M1225 radios, comparing backups, and preparing settings drafts. **It cannot program a radio.** Draft edits stay on your PC.
+We’re working toward **full-featured Motorola Radius M1225 programming software for Windows 10 and 11**. Our goal is to let you read, edit, and program supported radios directly from a modern Windows PC.
+
+The current beta can read radios, compare backups, and save settings drafts on your PC. **It cannot yet write changes to a radio.**
 
 ## [Download v0.38 beta for Windows](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/raw/refs/heads/main/downloads/Radius-0.38-beta.exe)
 
