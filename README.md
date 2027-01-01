@@ -1,61 +1,44 @@
-# Radio Studio · v0.40 beta
+# Radio Studio for Motorola Radius M1225 on Windows 10 and Windows 11
 
-*Legacy Radios. Modern Windows.*
+**[Download Radio Studio 0.5 Development R for Windows 10 and 11](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/raw/refs/heads/main/downloads/Radio-Studio-M1225-0.5-Dev-R.exe)** · [Report a read or get involved](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/issues/1)
 
-Radio Studio is an independent project working toward full Motorola Radius M1225 programming support on **Windows 10 and 11**. Today you can read a radio, inspect and compare backups, and edit settings on your PC. **This beta cannot write changes to a radio.**
+Radio Studio is an independent Windows application for reading Motorola Radius M1225 radios, backing up codeplugs and planning channel changes. **Development R can read a radio and edit offline drafts. It cannot program a radio or restore a backup to hardware.** Full programming support on modern Windows is the long-term goal.
 
-**[Share a radio read or report a failed attempt in issue #1](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/issues/1)**  
-We're looking for M1225s across bands, power ratings and panel types, plus other radios that may share the programming interface and protocol. Even a blank channel view helps. See the privacy guidance below before attaching anything.
+## What's new in Development R
 
-## Downloads
-
-| Windows build | What's included |
-|---|---|
-| [Download Radio Studio v0.40 beta ZIP](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/raw/refs/heads/main/downloads/Radio-Studio-0.40-beta.zip) | Recommended. Extract the EXE, quick start, release notes and checksums. |
-| [Download the standalone EXE](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/raw/refs/heads/main/downloads/Radio-Studio-0.40-beta.exe) | Same app, no installer. |
-
-Requires .NET Framework 4.x and a compatible programming cable and driver for live reads. The beta is unsigned. Keep security protection enabled. If a file is flagged, stop and report the detection name.
-
-<details>
-<summary>Verify the download with PowerShell</summary>
-
-Run the command for your download and compare the SHA-256 value below.
-
-```powershell
-Get-FileHash .\Radio-Studio-0.40-beta.zip -Algorithm SHA256
-# 0B0EC4BB92F23C02454CFB5CBF8B1C7E85DE10E40DB81E638D100B6E602C4BBE
-Get-FileHash .\Radio-Studio-0.40-beta.exe -Algorithm SHA256
-# 3EA2D12180DCBC8A24469E93810E01BEE8F912392D24DFD9731798E5A18DB02A
-```
-
-</details>
-
-## What's new in v0.40
-
-- **Backup recovery.** Each successful read saves a second local copy. Find it under **File inspection → Recovery copies**.
-- **Channel plan.** Open **Review edits → Channel plan** to check frequencies, TPL labels, DPL codes, power, spacing and scan choices together. Copy the report or export a channel worksheet as TSV.
-- **Scan and settings drafts.** Review priority channels, scan selections, button assignments and accessory options. The M34 editor follows the observed XP behavior when a channel becomes the priority. Unknown scan membership stays visible.
-- **Read comparisons.** Inspect changed byte ranges, section checks and differences between a preview and an actual readback. File inspection can show model clues even when channel decoding is unavailable.
-- **Offline byte preview.** Check combined M34 channel 1 edits against known examples covering frequency pairs, High/Low, spacing, RX tones and TX DPL or TPL. The latest 141.3 Hz TX prediction matched all 640 bytes of the readback.
+- **Verified backups.** Two 640-byte reads must agree. Radio Studio checks 28 blocks and verifies the saved copy. Use **Save as** to choose a second filename and location.
+- **M34 offline editor.** Work with two or four configured channels on supported test backups. Review RX and TX squelch, power, spacing, Local/Distance, X-Pand and TX inhibit on busy. Save a separate `.rsdraft` and recover the original file from it.
+- **Frequency planning.** Enter RX and TX independently. Eight recorded pairs are available for drafts. The editor flags pairs moved to another channel. Use **Copy to worksheet → Export TSV** to keep custom plans. Compare planned frequencies with a saved read.
+- **File inspection.** Compare raw backups and inspect the three-channel M44 alias layout observed in testing. M44 support is read-only.
+- **Offline verification.** Separate Channel 3 RX and TX tests each reproduced all 640 bytes of a readback from the M34 test radio after programming with original Motorola RSS. Other tuning combinations remain under investigation.
 
 ## Try a read
 
-1. Use a radio you own or have permission to service. Confirm the cable, pinout and programming interface are appropriate for that model. Close other software using the COM port.
-2. Open **Read radio**, select the adapter and **choose Standard 1200**. The app may start on 9600, which is reserved for one development M34.
-3. Choose a folder and unique filename. Click **Read radio**. Both 640-byte passes must agree before a backup is saved.
-4. Keep the original `.bin`. For recognized reads, use **Edit last read** or **Settings draft → Import raw**. Save edits separately as `.r1225`. XP RSS archives have a different format.
-5. **[Post your result on GitHub](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/issues/1)** with the model, band, panel, Windows version, adapter, speed, file size and any errors. Include what appeared in the channel view.
+1. Use Windows 10 or Windows 11 with .NET Framework 4.x, a compatible programming cable or RIB and its driver. Close other software using the COM port.
+2. Run the standalone EXE, select your adapter and click **Read radio**. The default is 9600 baud. If the high-speed profile is unrecognized, wait for the radio to settle and try **Use 1200 baud (compatibility)**.
+3. Wait for **Backup verified**. Look in `Documents\Radius1225 Backups` or click **Save as**. Keep your original `.bin`. XP RSS archives use a different format.
+4. Open **File inspection** to review the backup. Detailed decoding and editing are restricted to recognized test radio IDs and layouts. A successful backup from another M1225 may have no decoded channels.
 
-**Public uploads are optional.** Reads may contain serial numbers, frequencies, tones and operational settings. Only share a non-sensitive test read you are authorized to publish in full. ZIP one unchanged `.bin` with a neutral filename and attach it to your issue comment. A ZIP does not anonymize the data. Otherwise post a text report with identifiers removed. Recovery copies remain under `%LOCALAPPDATA%\Radio Studio\Recovery` until removed manually.
+## Help expand radio support
 
-## Ongoing research
+We are developing for the M1225 first, with more models planned. [Share a result in issue #1](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/issues/1) from an M1225 or another radio known to use a compatible cable, pinout and protocol. Failed attempts are useful too.
 
-Full channel decoding currently checks the model and serial of two development radios, an M34DGC90E2AA LED and an M44DGC90J2AA LCD. Another unit, even of the same model, may save a backup without showing channels. Other models remain experimental. Verify inferred settings against Motorola RSS.
+Include the model, band, front panel, Windows version, adapter, baud rate, file size and any error message. If you can compare with Motorola RSS, tell us which settings agree.
 
-Five offline test suites passed. **144 comparisons** covered 132 directed changes and 12 unchanged controls across 12 saved M34 configurations. This measures reproduction of known files. It does not establish general programming support or measured RF power.
+**GitHub comments and attachments are public.** Backups and drafts can contain serial numbers, frequencies, tones and other private settings. A text report with identifiers removed is welcome. Only attach a non-sensitive test read suitable for public sharing. ZIP the unchanged `.bin` under a neutral filename. Zipping does not remove embedded identifiers.
 
-Our next research priorities are broader model recognition, additional TX tones, scan membership, signalling and accessory settings. The long-term goal is verified read, edit and write support on modern Windows. We welcome independent comparisons with original RSS settings.
+## Verify the download
 
-[Previous v0.38 beta](downloads/Radius-0.38-beta.exe) · [v0.30](Radius-0.30-beta.exe) · [v0.26](Radius-0.26-beta.exe)
+Development R is unsigned. Keep Windows security protections enabled. If the file is flagged, stop and report the detection name.
+
+```powershell
+Get-FileHash .\Radio-Studio-M1225-0.5-Dev-R.exe -Algorithm SHA256
+```
+
+Expected SHA-256 `F89E6AD53E0EEFEDFD3F6CE7F1B2DA8444B2CEC3910B9972DF6A058ECFE9C6F9`
+
+## Older builds
+
+[0.41 beta](https://github.com/hexfet100/motorola-M1225-win-10-11-software-development/releases/tag/v0.41-beta) · [0.40 beta ZIP](downloads/Radio-Studio-0.40-beta.zip) · [0.40 EXE](downloads/Radio-Studio-0.40-beta.exe) · [0.38](downloads/Radius-0.38-beta.exe) · [0.30](Radius-0.30-beta.exe) · [0.26](Radius-0.26-beta.exe)
 
 Radio Studio is a community project independent of Motorola and is not endorsed by Motorola.
